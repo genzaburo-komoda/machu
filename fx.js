@@ -9,12 +9,6 @@ const F = MJ.fx = {
   shake(px = 7) { if (F.lv > 1) $('cv').animate([0, -1, .8, -.6, .35, 0].map((k, i) => ({ transform: `translate(${k * px}px,${(i % 2 ? .5 : -.4) * k * px}px)` })), { duration: 340, easing: 'ease-out' }); },
   // 卓を横切る帯に大きな文字。揺れは音の一撃に合わせる
   async cut(text, who, kind, ms = 950) { put('cut ' + kind, `<b>${[...text].map((c, i) => `<i style="--i:${i}">${c}</i>`).join('')}</b><span>${who}</span>`, ms); const hit = /riichi/.test(kind) ? 280 : kind === 'win' ? 340 : 200; setTimeout(() => F.shake(kind === 'win' ? 14 : 8), hit); await sleep(ms - 120); },
-  // リーチ中のツモ: 伏せた牌をめくる
-  async flip(k, hit) {
-    const e = put('flip', `<div class="card"><s></s>${MJ.img(k)}</div>`); MJ.sound.play('beat'); await sleep(620);
-    e.classList.add('open'); MJ.sound.play('flip', {}, .12); await sleep(hit ? 420 : 460);
-    if (hit) { e.classList.add('hit'); await sleep(260); } e.classList.add('gone'); setTimeout(() => e.remove(), 260); await sleep(hit ? 60 : 160);
-  },
   // 結果: 役を1つずつ出し、点数を回し、満貫以上は大きく押す。mine: 自分のあがり
   async count(r, mine) {
     const id = ++sheet, m = $('modal'), live = () => id === sheet && !m.hidden, li = [...m.querySelectorAll('.yl li')], lim = m.querySelector('.lim'), pts = m.querySelector('.pts'), rest = [...m.querySelectorAll('.sum,.pts,.tag,.sc,.lim')], v = r.points;

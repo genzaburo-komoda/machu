@@ -18,18 +18,17 @@ const human = a => { const w = wake; wake = null; sel = null; peek = false; w?.(
 function say(p, text) { const e = document.createElement('div'); e.className = 'say s' + p; e.textContent = text; $('labels').append(e); setTimeout(() => e.remove(), 1100); return sleep(700); }
 const shout = (p, text, kind, ms) => FX.lv > 1 ? FX.cut(text, MJ.NAMES[p], kind, set.speed === 2 ? Math.min(ms, /riichi/.test(kind) ? 950 : 800) : ms) : say(p, text);
 const won = (p, text, from) => { SD.duck(4200); se(p === ME ? 'win' : from === ME ? 'hit' : 'other', p); return shout(p, text, p === ME ? 'win' : from === ME ? 'hit' : 'other', p === ME ? 1800 : 1150); };
-let veil = false, chance = ''; // veil: めくる前のツモ牌を隠す
+let chance = '';
 const save = () => store('mj.save', playing && g.s.phase !== 'gameEnd' ? g.s : null);
 async function run() {
   const tk = ++token, live = () => tk === token; playing = true; $('app').classList.remove('idle');
   while (live()) {
     const s = g.s; save();
     if (s.phase === 'turn') {
-      const p = s.turn, o = g.turnOptions(p); let a; const mine = p === ME && s.players[ME].riichi && s.drawn != null; veil = mine && FX.lv > 1 && set.speed < 2; draw(true); if (s.drawn != null) se('draw', p);
-        if (veil) { await sleep(180); if (!live()) return; await FX.flip(s.drawn >> 2, !!o.tsumo); veil = false; if (!live()) return; draw(); }
+      const p = s.turn, o = g.turnOptions(p); let a; draw(true); if (s.drawn != null) se('draw', p);
         if (p === ME && (o.tsumo || o.riichi.length) && chance !== s.round + '.' + s.honba + !!o.tsumo) { chance = s.round + '.' + s.honba + !!o.tsumo; se('chance'); }
       if (p === ME) {
-        if (s.players[ME].riichi && !o.tsumo && !o.kans.length) { await sleep(DELAY[set.speed] * (mine && FX.lv > 1 ? .5 : 1)); a = { type: 'discard', tile: s.drawn }; }
+        if (s.players[ME].riichi && !o.tsumo && !o.kans.length) { await sleep(DELAY[set.speed]); a = { type: 'discard', tile: s.drawn }; }
         else a = await wait();
       } else { await sleep(DELAY[set.speed]); a = MJ.AI.turn(g, p); }
       if (!live()) return;
@@ -70,9 +69,8 @@ function paint(anim = false) {
   const says = [...document.querySelectorAll('.say')]; $('labels').replaceChildren(...says);
   $('info').innerHTML = playing ? `<span>残り${g.remaining}枚</span><b>ドラ</b><div class="dr" data-n="${g.doraInd.length}">${g.doraInd.map(k => MJ.img(MJ.doraOf(k), 'mt')).join('')}</div><span class="sr">${s.scores.map((v, i) => `${MJ.NAMES[i]}${v}点${s.players[i].riichi ? 'リーチ中' : ''}`).join('、')}</span>` : '';
   // 手牌
-  $('app').classList.toggle('hot', playing && me.riichi && /turn|call/.test(s.phase));
   const drawn = s.phase === 'turn' && s.turn === ME && s.drawn != null ? s.drawn : null;
-  const tiles = me.hand.filter(t => t !== drawn).sort((a, b) => a - b); if (drawn != null && !veil) tiles.push(drawn);
+  const tiles = me.hand.filter(t => t !== drawn).sort((a, b) => a - b); if (drawn != null) tiles.push(drawn);
   const ys = yakuSel && near()?.list.find(y => y.id === yakuSel), left = ys ? ys.keep.slice() : null;
   const own = [], H = tiles.map(t => {
     const k = t >> 2, can = o?.discards.includes(t), c = ['t']; let keep = false;
@@ -100,7 +98,7 @@ function paint(anim = false) {
     btn({ type: 'pass' }, '見送る');
   }
   $('acts').innerHTML = B.join('');
-  coach(h, o, on); if (!veil) panel();
+  coach(h, o, on); panel();
 }
 // 手前に描いた手牌の位置に、押せる領域を重ねる
 function place() {

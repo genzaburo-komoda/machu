@@ -56,8 +56,6 @@ const SE = {
     metal(c, o, t + .28, 587.33, .62 * k, 1.9); metal(c, o, t + .285, 1318, .5 * k, 1.5); // 鋼の響き
     metal(c, o, t + .5, 1976, .22 * k, 1);
   },
-  beat: (c, o, t) => { taiko(c, o, t, .5, 95); taiko(c, o, t + .2, .32, 85); },
-  flip: (c, o, t) => tile(c, o, t, 1450, .8),
   win: (c, o, t) => {
     const d = crush(c, o, 2.8, .35);
     siren(c, d, t, 240, 1560, .42, .3); hiss(c, d, t, 400, .6, .45, .08, .3, 6500);
