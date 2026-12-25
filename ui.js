@@ -180,7 +180,7 @@ function showStart() {
 }
 function startCard() {
   const sv = load('mj.save');
-  modal(`<h1 class="name">麻雏<small lang="zh-Latn">-má chú-</small></h1>${fields(true)}<div class="do"><button class="go" data-do="new">始める</button>${sv ? `<button data-do="resume">続きから（${esc(new MJ.Game({ saved: sv }).roundName())}）</button>` : ''}<button data-do="learn">基本を読む</button></div><p class="tag by">作者 Genzaburo Komoda</p>`, 'start');
+  modal(`<h1 class="name">麻雏<small lang="zh-Latn">-má chú-</small></h1><p class="read">マーチュー｜はじめての麻雀</p>${fields(true)}<div class="do"><button class="go" data-do="new">始める</button>${sv ? `<button data-do="resume">続きから（${esc(new MJ.Game({ saved: sv }).roundName())}）</button>` : ''}<button data-do="learn">基本を読む</button></div><p class="tag by">作者 Genzaburo Komoda</p>`, 'start');
 }
 const learn = () => { view = learn; modal(`<h2>麻雀の基本</h2><p>14枚をこの形にそろえます。3枚組を4つと、同じ牌を2枚。</p><div class="row show">${['234m', '567p', '789s', '777z', '55p'].map(a => MJ.parseTiles(a).map(k => MJ.img(k)).join('')).join('<u></u>')}</div><p>自分の番では1枚引いて、いらない牌を1枚捨てるだけ。</p><p>あと1枚になったら「リーチ」を押します。鳴かずにリーチまで進めれば、役を知らなくてもあがれます。</p><p>三角の印がついた牌が、おすすめの捨て牌です。</p><div class="do"><button class="go" data-do="new">始める</button><button data-do="back">戻る</button></div>`); };
 const menu = () => { view = menu; modal(`<h2>設定</h2>${fields(false)}<div class="do"><button class="go" data-do="close">対局に戻る</button><button data-do="title">中断する</button></div><p class="tag">作者: Genzaburo Komoda<br>音楽: 雀鬼の巣窟 / Janki’s Lair（<a href="https://tnosite.com/" target="_blank" rel="noopener">みんなの創作支援サイトTスタ</a>）<br>牌の絵: FluffyStuff（CC0）　書体: 解星 特ミン、Noto Serif SC</p>`); };

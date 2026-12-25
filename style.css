@@ -130,3 +130,5 @@ nav button{min-height:44px;color:var(--dim);white-space:nowrap}nav button:hover,
 
 @font-face{font-family:"Title Kanji";src:url(title.ttf);font-weight:900}
 #modal h1.name{white-space:nowrap;font-family:"Title Kanji","Kaisei Tokumin",serif;font-weight:900}.name small{font-family:"Kaisei Tokumin",serif;font-size:.54em;font-weight:800;margin-left:.3em}
+#modal h1.name{margin-bottom:0}#modal .read{margin:0 0 20px;font-size:17px;line-height:1.5}
+@media (max-height:500px){#modal .read{margin-bottom:4px;font-size:14px}}
