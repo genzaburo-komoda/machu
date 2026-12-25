@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>麻雏 -má chú-</title>
+<meta name="description" content="初心者向けのひとり用リーチ麻雀。CPU3人と対戦しながら、捨てる牌のヒント、いまの手に近い役、ルールを確認できます。">
+<meta name="author" content="Genzaburo Komoda">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="idle">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <nav><button data-tab="near">近い役</button><button data-tab="yaku">役一覧</button><button data-tab="rule">ルール</button><button id="full">全画面</button><button id="menu">設定</button><button id="closePanel">閉じる</button></nav>
+  <main id="stage">
+    <div id="labels"></div>
+  </main>
+  <div id="info"></div>
+  <section id="coach" aria-live="polite"></section>
+  <section id="own"><div id="hand"></div></section>
+  <div id="acts"></div>
+  <button id="unfull">戻す</button>
+  <aside id="panel"><div id="pbody"></div></aside>
+  <div id="fx" aria-hidden="true"></div>
+  <div id="modal" hidden></div>
+</div>
+<script src="lib/three.min.js"></script>
+<script src="engine/core.js"></script>
+<script src="engine/yaku.js"></script>
+<script src="engine/game.js"></script>
+<script src="engine/brain.js"></script>
+<script src="tiles.js"></script>
+<script src="tileart.js"></script>
+<script src="table3d.js"></script>
+<script src="guide.js"></script>
+<script src="sound.js"></script>
+<script src="fx.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

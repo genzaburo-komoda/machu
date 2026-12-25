@@ -1,0 +1,132 @@
+/* 木枠の雀卓と、その横の床に置いた文字。書体は解星特ミン1種類。色はマットの緑・木・牌の象牙色・牌の朱だけ。カードや枠線は使わない */
+:root{color-scheme:dark;--felt:#120e0b;--ivory:#ebe5d6;--dim:#bcb2a0;--ink:#1b1a16;--red:#b23a26;--redt:#f0a08c}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--felt);color:var(--ivory);font:700 16px/1.7 "Kaisei Tokumin","Hiragino Mincho ProN","Yu Mincho",serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;background:none;text-align:inherit;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#app{height:100%;position:relative;overflow:hidden;--dw:0px}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+#stage{position:absolute}
+#own{position:absolute;inset:0;z-index:4;pointer-events:none}#own .t{pointer-events:auto}.cover #own,.idle #own{visibility:hidden}
+/* ドラは卓の左上に、牌として大きく置く。カンで増えたら下へ並べる */
+#info{position:absolute;left:18px;top:12px;font-size:15px;line-height:1.5;display:flex;flex-direction:column;align-items:flex-start}#info b{font-size:20px;font-weight:800;line-height:1.3;margin-top:6px}
+.dr{--w:50px;display:flex;flex-direction:column;gap:5px}.dr[data-n="3"],.dr[data-n="4"],.dr[data-n="5"]{--w:36px}.dr .mt{width:var(--w);height:auto;margin:0;border-radius:4px;border-bottom:4px solid #94682f;box-shadow:0 5px 14px #000a}
+.mt{height:1.9em;vertical-align:middle;margin:0 1px}
+#coach{position:absolute;overflow-y:auto;font-size:15px}
+#coach h2{font-weight:800;font-size:22px;line-height:1.5}
+.warn{color:var(--redt)}
+.link{text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.t{position:absolute}.t:disabled{cursor:default}
+.t.rec::after{content:"";position:absolute;left:50%;top:calc(var(--e,0px) - 16px);translate:-50%;border:8px solid transparent;border-top:11px solid var(--ivory);border-bottom:0}
+#hand.flat{position:absolute;inset:auto 10px 10px;display:flex;gap:2px}.flat .t{position:static;flex:1}.flat img{width:100%}
+#acts{position:absolute;z-index:8;right:calc(var(--dw) + 14px);bottom:calc(var(--at,200px) + 18px);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100% - 40px)}
+.act,.go{background:var(--ivory);color:var(--ink);font-weight:800;font-size:19px;min-height:50px;padding:0 24px;display:inline-flex;align-items:center;gap:8px;position:relative}
+.act:hover,.go:hover{background:#fff}.act img{height:38px}
+.act.win{background:var(--red);color:#fff}
+.act.rec::before{content:"";position:absolute;left:50%;top:-15px;translate:-50%;border:8px solid transparent;border-top:11px solid var(--ivory);border-bottom:0}
+.say{position:absolute;font-weight:800;font-size:58px;line-height:1;color:#fff;text-shadow:0 2px 14px #14100c,0 0 3px #14100c}
+.s0{left:50%;bottom:70px;translate:-50%}.s1{right:15%;top:38%}.s2{left:50%;top:9%;translate:-50%}.s3{left:15%;top:38%}
+nav{position:absolute;z-index:8;right:20px;top:8px;display:flex;gap:24px}
+nav button{min-height:44px;color:var(--dim);white-space:nowrap}nav button:hover,nav [aria-pressed=true]{color:#fff}nav [aria-pressed=true]{font-weight:800}#closePanel{display:none}
+#panel,#modal{position:absolute;z-index:7;overflow-y:auto;background:var(--felt);scrollbar-width:thin;scrollbar-color:#7d6f60 transparent}
+.cover nav,.cover #panel,.cover #coach,.cover #info,.cover #acts{visibility:hidden}
+#pbody h3{font-size:19px;line-height:1.4;margin:30px 0 6px}#pbody h3:first-child{margin-top:0}
+#pbody hr{border:0;height:44px}
+#pbody p,#modal p{font-size:15px;line-height:1.85}
+.tag{color:var(--dim)}
+.jump{display:flex;gap:22px}.jump button{min-height:44px;text-decoration:underline;text-underline-offset:5px}
+.y{display:block;width:100%;margin-bottom:26px;font-size:14px;line-height:1.65}
+.h{display:flex;align-items:baseline;gap:10px}.h b{font-size:20px;line-height:1.4}.h i{font-style:normal;font-size:13px;color:var(--dim)}.h em{margin-left:auto;font-style:normal;font-size:15px}
+.row{display:flex;gap:1px;margin:5px 0 6px}.row img,.row s{width:calc((100% - 13px)/14);max-width:28px;aspect-ratio:240/326;display:block}.row s{background:#ebe5d62e}
+#panel:has([data-y][aria-pressed=true]) [data-y][aria-pressed=false]{color:var(--dim)}#panel:has([data-y][aria-pressed=true]) [aria-pressed=false] .row{opacity:.4}
+#modal h1,#modal h2,#pbody h3,.h b,.yl b{font-weight:800}#modal h1{font-size:46px;line-height:1.2;margin-bottom:26px}#modal h2{font-size:30px;line-height:1.3;margin-bottom:10px}
+.start>div{min-height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.idle nav,.idle #info,.idle #coach{display:none}.idle #acts{display:none}
+.f{display:grid;grid-template-columns:5em minmax(0,1fr);align-items:baseline;margin-bottom:4px}.f>span{color:var(--dim)}
+.seg{display:flex;flex-wrap:wrap;gap:0 20px}.seg button{min-height:44px;white-space:nowrap;color:var(--dim)}.seg button::before{content:"○";margin-right:4px}
+.seg [aria-pressed=true]{color:#fff;font-weight:800}.seg [aria-pressed=true]::before{content:"●"}
+.do{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;margin-top:26px}.do button:not(.go){min-height:50px;text-decoration:underline;text-underline-offset:5px}
+.show{flex-wrap:wrap;gap:4px 1px;margin:14px 0}.show img{width:calc((100% - 30px)/15)}.show u{width:8px}
+.yl{list-style:none;padding:0;margin:12px 0}.yl li{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:4px 0}.yl b{font-size:18px}.yl i{font-size:13px;font-weight:700;color:var(--dim)}.yl span{grid-row:2;font-size:14px;color:var(--dim)}.yl em{font-style:normal;font-size:18px;grid-area:1/2}
+.pts{font-size:44px;font-weight:800;line-height:1.3}
+.sc{display:grid;grid-template-columns:auto 1fr auto auto;gap:4px 18px;margin-top:22px;font-size:17px;font-variant-numeric:tabular-nums}.sc b{font-weight:400}.sc b,.sc>span:nth-child(4n){text-align:right}.oya,.dn{color:var(--redt)}
+/* 演出 */
+#fx{position:absolute;inset:0;z-index:12;pointer-events:none;overflow:hidden}
+.cut{position:absolute;left:0;right:var(--dw);top:36%;height:clamp(96px,24vh,190px);display:flex;align-items:center;justify-content:center;gap:.5em;background:#0c0907e8;clip-path:polygon(0 14%,100% 0,100% 86%,0 100%);animation:band 1.1s both cubic-bezier(.16,1,.3,1)}
+.cut{white-space:nowrap}.cut.riichi{--hit:.1s;animation-duration:1.25s}.cut.win{--hit:.16s}.cut b{font-weight:800;font-size:clamp(50px,min(15vh,15vw),124px);line-height:1;color:#fff}.cut i{display:inline-block;font-style:normal;animation:slam .34s calc(var(--hit,.03s) + var(--i)*.05s) both cubic-bezier(.2,1.5,.4,1)}.cut span{font-size:clamp(17px,3vh,26px);color:var(--dim)}
+.cut.me,.cut.win{background:#a3301de8}.cut.me span,.cut.win span{color:#f6dcd2}.cut.win{height:clamp(120px,32vh,250px);animation-duration:1.8s}.cut.win b{font-size:clamp(64px,min(22vh,21vw),180px)}.cut.hit b{color:var(--redt)}
+@keyframes band{0%{transform:scaleY(0)}14%,82%{transform:none;opacity:1}100%{transform:scaleY(.2);opacity:0}}
+@keyframes slam{from{transform:scale(2.6);opacity:0}}
+.flip{position:absolute;left:0;right:var(--dw);top:0;bottom:12%;display:grid;place-items:center;perspective:900px;background:radial-gradient(closest-side,#0a0705b0,#0a070500)}
+.card{position:relative;width:clamp(76px,17vh,132px);aspect-ratio:240/326;transform-style:preserve-3d;transform:rotateY(180deg);transition:transform .34s cubic-bezier(.3,1.3,.5,1);animation:rise .34s cubic-bezier(.16,1,.3,1),tremble .11s .34s 3 alternate}
+.card img,.card s{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;box-shadow:0 12px 30px #0009}.card s{background:#94682f;transform:rotateY(180deg);border-bottom:7px solid #e9e0cb}.card img{background:var(--ivory)}
+.open .card{transform:none}.hit .card{transform:scale(1.35)}.hit .card img{box-shadow:0 0 0 5px var(--red),0 14px 44px #000}.flip.gone{opacity:0;transition:opacity .22s}
+@keyframes rise{from{translate:0 60px;opacity:0}}@keyframes tremble{from{rotate:-1.4deg}to{rotate:1.4deg}}
+.hot::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 110px #a3301d;animation:glow 1.9s infinite alternate ease-in-out}.cover.hot::after{display:none}@keyframes glow{from{opacity:.3}to{opacity:.85}}
+.act.big{animation:swell .75s infinite alternate ease-in-out}@keyframes swell{from{box-shadow:0 0 0 0 #a3301d}to{box-shadow:0 0 0 5px #a3301d,0 0 34px 8px #d2553a}}
+.lim{font-weight:800;font-size:68px;line-height:1.15;color:var(--redt);transform-origin:0 60%}.lim.in{animation:slam .3s cubic-bezier(.2,1.4,.4,1)}.pts.land{animation:land .3s}@keyframes land{40%{transform:scale(1.09)}}.pts{transform-origin:0 50%}
+.wait{opacity:0}.yl .in{animation:slide .3s cubic-bezier(.16,1,.3,1)}@keyframes slide{from{translate:46px 0;opacity:0}}
+#modal .tag a{color:inherit}
+#modal .do:has([data-do=next]){position:sticky;bottom:-24px;margin-top:10px;padding:14px 0 24px;background:linear-gradient(#0b080600,#0b0806 14px)}
+@media(max-aspect-ratio:62/100){.cut,.cut.win{top:16%;height:130px}.flip{bottom:56%}}
+/* ---- 配置 ---- 左の列に卓、その手前のふちに手牌、下にヒント。右の列に役とルール。手牌は列の外に出ない */
+@media(min-aspect-ratio:1/1){
+ #app{--dw:min(400px,36vw);--c:142px}
+ #stage{left:0;top:0;right:var(--dw);bottom:var(--c)}
+ #coach{left:0;right:var(--dw);bottom:0;height:var(--c);padding:6px 30px 10px 30px;display:grid;align-content:safe start}
+ nav{left:calc(100% - var(--dw));right:0;padding:0 28px 0 20px;gap:22px;top:12px}#full{margin-left:auto}
+ #panel,#modal{right:0;top:0;bottom:0;width:var(--dw);padding:8px 28px 24px 20px;background:none}#panel{top:64px}#modal{padding-top:28px;z-index:9}
+ .idle #stage{bottom:24px}
+}
+@media(max-width:1180px){#info{left:12px}.dr{--w:42px}.dr[data-n="2"]{--w:36px}.dr[data-n="3"],.dr[data-n="4"],.dr[data-n="5"]{--w:24px}}
+/* スマホの横画面: 役の欄は開閉式。閉じている間は卓が全幅、項目は右端に縦に並べる */
+@media(min-aspect-ratio:1/1) and (max-height:500px){
+ #app{--dw:0px;--c:64px}#app.sheet,#app.cover,#app.idle{--dw:min(340px,40vw)}
+ #coach{display:block;padding:2px 14px 4px;font-size:13px;line-height:1.5}#app:not(.sheet) #coach{padding:2px 12vw 4px}
+ #coach h2{display:inline;font-size:16px;margin-right:.5em}#coach p{display:inline;margin-right:.5em}#coach .mt{height:1.5em}
+ #info{left:14px;top:8px;font-size:14px}.dr,.dr[data-n="2"]{--w:48px}.dr[data-n="2"]{flex-direction:row;--w:36px}.dr[data-n="3"],.dr[data-n="4"],.dr[data-n="5"]{--w:30px;flex-flow:row wrap;width:66px}
+ #acts{flex-direction:column;align-items:flex-end;bottom:calc(var(--at) + 6px)}.act{min-height:44px;font-size:16px;padding:0 16px}.act img{height:30px}#app:not(.sheet) #acts{right:72px}
+ nav{left:auto;top:0;right:10px;padding:0;gap:0;font-size:13px;flex-direction:column;align-items:flex-end}nav button{min-height:40px}#full{margin:0}
+ .sheet nav{gap:14px;right:14px;flex-direction:row}.sheet :is(#menu,#full){display:none}.sheet #closePanel{display:block}
+ #app:not(.sheet) nav button{color:var(--ivory);font-weight:700}
+ #panel{display:none;top:44px;padding:4px 14px 12px}.sheet #panel{display:block}#modal{padding:10px 14px 12px}
+ #modal h1{font-size:30px;margin-bottom:4px}#modal h2{font-size:22px}.pts{font-size:32px}.do{margin-top:6px}.f{margin:0;grid-template-columns:3.4em minmax(0,1fr)}.seg{gap:0 10px;font-size:14px}.start>div{justify-content:flex-start}
+ .idle #stage{bottom:8px}.say{font-size:40px}
+}
+/* 縦長: 上から 項目・卓と手牌・ヒント。役の欄は卓の上に開く */
+@media(max-aspect-ratio:1/1){
+ #app{display:grid;grid-template:48px minmax(0,1fr) auto/minmax(0,1fr)}
+ #app>*{grid-column:1}#app>nav{position:relative;grid-row:1;right:auto;top:auto;padding:0 16px;gap:22px;align-items:center}#full,.sheet #closePanel{margin-left:auto}
+ #stage{position:relative;grid-row:2}#info{left:14px;top:52px;font-size:14px}.dr{--w:44px}.sheet #info{display:none}
+ #coach{position:relative;grid-row:3;height:144px;padding:6px 20px 10px 20px}
+ #panel,#modal{left:0;right:0;top:48px;bottom:calc(var(--ht,200px) + 14px);padding:10px 20px 20px}#modal{top:0;bottom:0;z-index:9}
+ #panel{display:none}.sheet #panel{display:block}.sheet :is(#menu,#full){display:none}.sheet #closePanel{display:block}
+ #app:not(.sheet) nav [aria-pressed=true]{color:var(--dim);font-weight:700}
+ .idle#app{grid-template-rows:0 minmax(0,1fr) auto}.idle #modal.start{position:relative;inset:auto;grid-row:3;background:none;padding:14px 20px}.idle .start h1{margin-bottom:8px}
+ .say{font-size:42px}
+}
+/* 縦長のスマホ: ヒントの下に役の欄を常に出す */
+@media(max-aspect-ratio:62/100){
+ #app{grid-template-rows:104px min(80vw,43%) auto minmax(0,1fr)}#app>nav{height:44px;align-self:start}.idle#app{grid-template-rows:12px min(80vw,46%) 0 minmax(0,1fr)}
+ /* 隅が狭いので、項目と卓の間に1段とって横に並べる */
+ #info,.sheet #info{display:flex;flex-direction:row;align-items:center;gap:10px;left:14px;right:14px;top:46px;height:54px;font-size:15px}#info b{margin:0}#info span:first-child{order:3;margin-left:auto}.dr,.dr[data-n]{--w:38px;flex-direction:row}.dr[data-n="4"],.dr[data-n="5"]{--w:32px}#info>*{white-space:nowrap}
+ #coach{height:164px;font-size:14px;line-height:1.55;padding:4px 14px 0}#coach h2{font-size:19px}
+ #panel{display:block;position:relative;inset:auto;grid-row:4;padding:12px 14px 20px;background:none}.y{margin-bottom:16px}
+ .sheet #closePanel{display:none}.sheet :is(#menu,#full){display:block}#app>nav [aria-pressed=true],#app:not(.sheet) nav [aria-pressed=true]{color:#fff;font-weight:800}#app>nav{gap:18px;padding:0 14px;font-size:15px}
+ #modal,.idle #modal.start{position:relative;inset:auto;grid-row:3/5;padding:10px 18px;background:none}#modal h1{font-size:36px}
+ .seg{gap:0 14px}.f{grid-template-columns:3.6em minmax(0,1fr);margin:0}.act{min-height:48px;font-size:17px;padding:0 16px}.act img{height:32px}
+}
+/* 全画面モード: 卓・手牌・操作ボタンとドラだけ。おすすめの印も出さない。局の結果はふだんどおり出す */
+#unfull{display:none;position:absolute;z-index:8;right:14px;top:6px;min-width:44px;min-height:44px;text-align:right;color:var(--dim)}
+.full:not(.cover) #unfull{display:block}
+#app.full:not(.cover){--dw:0px;--c:14px}
+#app.full:not(.cover) :is(nav,#info span:not(.sr),#coach,#panel){display:none}#app.full:not(.cover) #info{display:flex}
+.full .t.rec::after,.full .act.rec::before{display:none}
+@media(max-aspect-ratio:1/1){#app.full:not(.cover){grid-template-rows:0 minmax(0,1fr) 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@font-face{font-family:"Title Kanji";src:url(title.ttf);font-weight:900}
+#modal h1.name{white-space:nowrap;font-family:"Title Kanji","Kaisei Tokumin",serif;font-weight:900}.name small{font-family:"Kaisei Tokumin",serif;font-size:.54em;font-weight:800;margin-left:.3em}
