@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0806">
+<title>麻雏 -má chú-（Unity版）｜はじめての麻雀</title>
+<style>
+html, body { margin: 0; height: 100%; background: #0b0806; overflow: hidden; overscroll-behavior: none; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#wait { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: #0b0806; color: #ece4d2; font: 16px serif; text-align: center; transition: opacity .5s; }
+#wait.done { opacity: 0; pointer-events: none; }
+#bar { width: 200px; height: 2px; background: #3a342b; } #bar i { display: block; height: 100%; width: 0; background: #ece4d2; }
+#say { max-width: 30em; padding: 0 20px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="wait"><div id="say" role="status">読み込んでいます</div><div id="bar"><i></i></div></div>
+<script>
+var wait = document.getElementById("wait"), say = document.getElementById("say"), bar = document.querySelector("#bar i"), canvas = document.getElementById("unity-canvas");
+function fail(s) { wait.className = ""; say.textContent = s; bar.parentNode.style.display = "none"; }
+</script>
+<script src="Build/a15a1adc9a7446063440c6a7056a2bf1.loader.js" onerror="fail('ファイルを読み込めませんでした。通信の状態を確かめて、ページを開き直してください。')"></script>
+<script>
+canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+if (window.createUnityInstance) createUnityInstance(canvas, {
+  dataUrl: "Build/ffdb8cc4d4a457ae074cd69baf97f5ed.data.unityweb", frameworkUrl: "Build/564cb741cf8a4124cc9d29da2aa8a084.framework.js.unityweb", codeUrl: "Build/ee3d8804b021ec2e1e67ca5523156995.wasm.unityweb",
+  companyName: "Genzaburo Komoda", productName: "麻雏 -má chú-", productVersion: "1.0",
+  matchWebGLToCanvasSize: true, devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+  showBanner: function (s, type) { if (type === "error") fail("動かせませんでした。ページを開き直すか、別のブラウザで試してください。"); console.log(s); }
+}, function (p) { bar.style.width = 100 * p + "%"; }).then(function () { wait.className = "done"; }).catch(function (e) { console.error(e); fail("動かせませんでした。ページを開き直すか、別のブラウザで試してください。"); });
+</script>
+</body>
+</html>

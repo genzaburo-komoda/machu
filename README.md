@@ -6,7 +6,9 @@
 
 麻雀をこれから覚える人のための、ひとり用の4人打ちリーチ麻雀です。ブラウザで動き、CPU3人と対戦します。
 
-**遊ぶ: https://genzaburo-komoda.github.io/machu/**
+**遊ぶ**
+- ブラウザ版（軽い。スマホにもおすすめ）: https://genzaburo-komoda.github.io/machu/
+- Unity版（山牌・王牌・配牌まで再現した3D版。最初に約16MBを読み込みます）: https://genzaburo-komoda.github.io/machu/unity/
 
 作者: **Genzaburo Komoda**
 
@@ -38,6 +40,8 @@ python3 -m http.server 8000
 | 3D表示（`lib/three.min.js`） | [three.js](https://threejs.org/) | MIT（`lib/three.LICENSE.txt`） |
 | 書体 解星 特ミン（Google Fonts から読み込み） | [Kaisei Tokumin](https://fonts.google.com/specimen/Kaisei+Tokumin) | SIL Open Font License 1.1 |
 | 題名の漢字（`title.ttf`、2文字だけを抜き出したもの） | [Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC) | SIL Open Font License 1.1（`title.LICENSE.txt`） |
+
+Unity版（`unity/`）も同じ音楽・牌の絵・書体を使っています。書体はゲームの中に含まれていて、ライセンスの文書は `unity/licenses/` にあります。Unity版は Unity 6 で書き出しています。
 
 音楽の著作権は制作者にあります。このリポジトリから音楽ファイルだけを取り出して再配布・販売しないでください。使いたい場合は、配布元から入手してください。
 
