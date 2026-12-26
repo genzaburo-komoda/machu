@@ -21,11 +21,11 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; o
 var wait = document.getElementById("wait"), say = document.getElementById("say"), bar = document.querySelector("#bar i"), canvas = document.getElementById("unity-canvas");
 function fail(s) { wait.className = ""; say.textContent = s; bar.parentNode.style.display = "none"; }
 </script>
-<script src="Build/d85f986b0167e1613542bf9be07ed300.loader.js" onerror="fail('ファイルを読み込めませんでした。通信の状態を確かめて、ページを開き直してください。')"></script>
+<script src="Build/b284436aedd326e7ea1b2ad15b226bee.loader.js" onerror="fail('ファイルを読み込めませんでした。通信の状態を確かめて、ページを開き直してください。')"></script>
 <script>
 canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 if (window.createUnityInstance) createUnityInstance(canvas, {
-  dataUrl: "Build/0a906035ab5f05f8bc2a99c8f0f30a40.data.unityweb", frameworkUrl: "Build/0779cde7b0886fa28ac10f8a71885c82.framework.js.unityweb", codeUrl: "Build/91b2784a69fc34d270eb326197e1233b.wasm.unityweb",
+  dataUrl: "Build/44a122d9d1c44f9535e728dd329da336.data.unityweb", frameworkUrl: "Build/0779cde7b0886fa28ac10f8a71885c82.framework.js.unityweb", codeUrl: "Build/49c09dc9479d77acba18fae00a5c546d.wasm.unityweb",
   companyName: "Genzaburo Komoda", productName: "麻雏 -má chú-", productVersion: "1.0",
   arguments: /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1 ? ["-phone"] : [], // iPad は Mac と名乗るので、軽くする設定をここで伝える（Phone.cs）
   matchWebGLToCanvasSize: true, devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
