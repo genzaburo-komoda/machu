@@ -8,7 +8,7 @@
 
 **遊ぶ**
 - ブラウザ版（軽い。スマホにもおすすめ）: https://genzaburo-komoda.github.io/machu/
-- Unity版（山牌・王牌・配牌まで再現した3D版。最初に約16MBを読み込みます）: https://genzaburo-komoda.github.io/machu/unity/
+- Unity版（山牌・王牌・配牌まで再現した3D版。指やマウスのスクロールで盤面を拡大できます。最初に約16MBを読み込みます）: https://genzaburo-komoda.github.io/machu/unity/
 
 作者: **Genzaburo Komoda**
 
